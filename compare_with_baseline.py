@@ -30,8 +30,8 @@ def check_target_consumer_run(section, test, test_runs, baseline, target):
     find_baseline = lambda test_result : test_result and test_result["producer"] == baseline
     result_changes = []
     for test_run in test_runs:
-        artifact_producer = test_run["artifact"]["producer"]
-        if test_run["artifact"]["score"] != SUCCESS and test_run["artifact"]["score"] != NEUTRAL:
+        artifact_producer = test_run["artifacts"]["producer"]
+        if test_run["artifacts"]["score"] != SUCCESS and test_run["artifacts"]["score"] != NEUTRAL:
             continue
         target_result = find(test_run["results"], find_target)
         baseline_result = find(test_run["results"], find_baseline)
@@ -55,8 +55,8 @@ def check_target_consumer_run(section, test, test_runs, baseline, target):
     return result_changes
 
 def check_target_producer_run(section, test, test_runs, baseline, target):
-    find_target = lambda test_run : test_run and test_run["artifact"]["producer"] == target
-    find_baseline = lambda test_run : test_run and test_run["artifact"]["producer"] == baseline
+    find_target = lambda test_run : test_run and test_run["artifacts"]["producer"] == target
+    find_baseline = lambda test_run : test_run and test_run["artifacts"]["producer"] == baseline
     target_run = find(test_runs, find_target)
     if target_run is None:
         return []
@@ -65,7 +65,7 @@ def check_target_producer_run(section, test, test_runs, baseline, target):
         print_err("Could not find baseline: %s - %s" % (section["section"], test["title"]))
         return []
     result_changes = []
-    artifact_change = compare_results(baseline_run["artifact"], target_run["artifact"])
+    artifact_change = compare_results(baseline_run["artifacts"], target_run["artifacts"])
     if artifact_change != ResultChange.UNCHANGED:
         result_changes.append(
             {
